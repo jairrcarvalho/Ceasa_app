@@ -1,0 +1,184 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="{% static 'ceasa/manifest.json' %}">
+    <meta name="theme-color" content="#087c54">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>CEASA Tianguá</title>
+
+    <link rel="stylesheet" href="{% static 'ceasa/css/boletim.css' %}">
+</head>
+
+<body class="pagina-boletim">
+
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <h1 class="titulo-principal">CEASA Tianguá</h1>
+
+            <p class="data-boletim">
+                Boletim diário:
+                {{ data_boletim|default:"Data indisponível" }}
+            </p>
+        </div>
+    </header>
+
+    <main class="conteudo-principal">
+
+        <section class="secao-categorias">
+
+            <h2 class="titulo-secao">Categorias de produtos</h2>
+
+            <div class="lista-categorias">
+
+                {% for categoria in categorias %}
+
+                    <button
+                        class="categoria-card"
+                        type="button"
+                        data-categoria="{{ categoria.nome }}"
+                    >
+
+                        <span class="categoria-nome">
+                            {{ categoria.nome }}
+                        </span>
+
+                        <span class="categoria-quantidade">
+                            {{ categoria.produtos|length }} tipos
+                        </span>
+
+                    </button>
+
+                {% empty %}
+
+                    <p class="mensagem-vazia">
+                        Nenhuma categoria disponível.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="modal-overlay" id="modal-overlay">
+
+        <section
+            class="modal-produtos"
+            id="modal-produtos"
+            aria-labelledby="modal-titulo"
+            aria-hidden="true"
+        >
+
+            <div class="modal-indicador"></div>
+
+            <header class="modal-cabecalho">
+
+                <div class="modal-titulos">
+                    <h2 class="modal-titulo" id="modal-titulo">
+                        Produtos
+                    </h2>
+
+                    <p class="modal-subtitulo">
+                        Consulte os preços por tipo
+                    </p>
+                </div>
+
+                <button
+                    class="botao-fechar"
+                    id="botao-fechar"
+                    type="button"
+                    aria-label="Fechar detalhes"
+                >
+                    &times;
+                </button>
+
+            </header>
+
+            <div class="modal-conteudo" id="modal-conteudo">
+
+                {% for categoria in categorias %}
+
+                    <div
+                        class="categoria-detalhes"
+                        data-detalhes="{{ categoria.nome }}"
+                        hidden
+                    >
+
+                        {% for produto in categoria.produtos %}
+
+                            <article class="produto-card">
+
+                                <h3 class="produto-nome">
+                                    <span class="produto-unidade">
+                                        {{ produto.unidade }}
+                                        {% if produto.quantidade_embalagem %}
+                                            {{ produto.quantidade_embalagem }}
+                                        {% endif %}
+                                    </span>
+                                    {{ produto.nome }}
+                                </h3>
+
+                                <div class="precos-produto">
+
+                                    <div class="preco-item">
+                                        <span class="preco-label">
+                                            Mínimo
+                                        </span>
+
+                                        <strong class="preco-valor">
+                                            R$ {{ produto.minimo }}
+                                        </strong>
+                                    </div>
+
+                                    <div class="preco-item preco-medio-destaque">
+                                        <span class="preco-label">
+                                            Médio
+                                        </span>
+
+                                        <strong class="preco-valor">
+                                            R$ {{ produto.medio }}
+                                        </strong>
+                                    </div>
+
+                                    <div class="preco-item">
+                                        <span class="preco-label">
+                                            Máximo
+                                        </span>
+
+                                        <strong class="preco-valor">
+                                            R$ {{ produto.maximo }}
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                                <p class="produto-procedencia">
+                                    Procedência:
+                                    {{ produto.procedencia|default:"Não informada" }}
+                                </p>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="{% static 'ceasa/js/boletim.js' %}"></script>
+
+</body>
+</html>

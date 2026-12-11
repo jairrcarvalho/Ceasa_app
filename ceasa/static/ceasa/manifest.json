@@ -1,0 +1,23 @@
+
+{
+    "name": "CEASA Tianguá",
+    "short_name": "CEASA",
+    "description": "Consulte os preços das hortaliças da CEASA Tianguá.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#e3f0ed",
+    "theme_color": "#087c54",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "/static/ceasa/img/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/static/ceasa/img/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
