@@ -1,7 +1,7 @@
 import requests
 
 
-API_URL = "http://137.131.184.197:8000/api/v1/boletim"
+API_URL = "http://140.238.183.96:8000/api/v1/boletim"
 
 
 def obter_boletim():
